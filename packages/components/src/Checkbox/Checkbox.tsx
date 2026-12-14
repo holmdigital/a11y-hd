@@ -17,9 +17,11 @@ let importPromise: Promise<Record<string, LucideIconLike | null>> | null = null;
 function loadLucide(): Promise<Record<string, LucideIconLike | null>> {
     if (importAttempted) return Promise.resolve(lucideCache);
     if (importPromise) return importPromise;
+    // Destructure in the parameter. With `(m) => m.Check` the consumer's bundler cannot
+    // tell which exports are used, so every lucide icon ends up in their bundle.
     importPromise = import('lucide-react')
-        .then((m) => {
-            lucideCache.Check = ((m as Record<string, unknown>).Check ?? null) as LucideIconLike | null;
+        .then(({ Check }) => {
+            lucideCache.Check = (Check ?? null) as LucideIconLike | null;
             importAttempted = true;
             return lucideCache;
         })
