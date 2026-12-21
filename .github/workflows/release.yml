@@ -59,7 +59,7 @@ jobs:
         #   * tokenen läses bara från `github-token`. En GITHUB_TOKEN i `env:` som
         #     skiljer sig från den får actionen att fälla steget, så en egen
         #     token (Intern #125 punkt A) ska in här och inte i `env:`.
-        uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
+        uses: changesets/action@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
         with:
           # Actionen används bara för versionering och Release-PR:en.
           # Publiceringen sköts av stegen nedan (OIDC), så `publish-script` sätts inte.
