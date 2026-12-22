@@ -32,6 +32,14 @@ updates:
       # `applies-to` is spelled out on every group now that security groups
       # exist below — the default is version-updates, but leaving it implicit
       # next to an explicit one reads like an oversight.
+      # Storybook-paketen kräver exakt samma major av varandra (peer storybook@^N). Som
+      # enskilda PR:er kan ingen av dem installeras (#301-#303, 2026-12-21), så alla
+      # uppdateringar av dem, majors inräknade, kommer i en PR. Gruppen står först,
+      # eftersom Dependabot lägger ett paket i den första grupp som matchar; annars tar
+      # development-minor-patch deras minors.
+      storybook:
+        applies-to: version-updates
+        patterns: ["storybook", "@storybook/*"]
       production-minor-patch:
         applies-to: version-updates
         dependency-type: "production"
@@ -79,6 +87,11 @@ updates:
       - dependency-name: "@types/react"
         update-types: ["version-update:semver-major"]
       - dependency-name: "@types/react-dom"
+        update-types: ["version-update:semver-major"]
+      # TypeScript 7 (#304, 2026-12-21): @typescript-eslint/* 8.77 kräver typescript
+      # ">=4.8.4 <6.1.0", så npm vägrar installera. Ta bort undantaget när typescript-eslint
+      # stöder 7. Minor och patch inom 6.x kommer som vanligt.
+      - dependency-name: "typescript"
         update-types: ["version-update:semver-major"]
 
   # ---- GitHub Actions: keeps workflow action versions current. We hit the
