@@ -10,8 +10,8 @@ const config: StorybookConfig = {
         options: {},
     },
     docs: {},
-    typescript: {
-        reactDocgen: "react-docgen-typescript",
-    },
+    // Storybook 11 läser props med sin docgen-server (TypeScript-API:t), som ersätter
+    // typescript.reactDocgen. Den gamla inställningen är föråldrad och skulle kräva
+    // react-docgen-typescript och vite-plugin-react-docgen-typescript som egna beroenden.
 };
 export default config;
