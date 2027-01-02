@@ -411,11 +411,12 @@ const formatDiggDate = (date: Date, locale: string) => {
  * 1. "oskäligt betungande", "tillgänglighetsredogörelse" and "begäran om
  *    tillgängliggörande" are DOS-lagen concepts (10-12 §§), zero hits in
  *    lagen (2023:254) or förordningen (2023:676).
- * 2. PTS was named as the sole supervisor, when tillsyn is split across five
- *    authorities and PTS itself doesn't cover most service types.
+ * 2. One authority was named as the sole supervisor, when tillsyn is split
+ *    across five authorities and no single one covers every service type.
  *
- * Public-sector DOS-lagen wording is correct and gets the same Digg anmälan
- * link as the engine (MDFFS 2019:2 6 §). Private-sector wording (Karin's
+ * Public-sector DOS-lagen wording is correct and gets the same anmälan link
+ * as the engine (MDFFS 2019:2 6 §), to Digitaliseringsmyndigheten from
+ * 2027-01-01. The last paragraph is locked by Juno (Intern #156). Private-sector wording (Karin's
  * own, Intern#94 fråga 2 alternativ (a), Intern#83) lives on the law record,
  * `lptt.enforcement.statementText.sv`, and both render paths read it through
  * getEnforcementStatementText(), so it passes the law-name gate (Intern #82).
@@ -425,7 +426,22 @@ const formatDiggDate = (date: Date, locale: string) => {
  * reviewed for the same defect.
  */
 function resolveSwedishEnforcementContent(enforcementBody: string, nationalLaw: string): string {
-    return `${enforcementBody} har ansvaret för tillsyn över ${nationalLaw}. Du kan anmäla till ${enforcementBody} om du tycker att vår digitala service har brister i tillgänglighet.\n\nDu kan också anmäla till ${enforcementBody} om du tycker att vår bedömning av vad som är oskäligt betungande ska granskas, om du tycker att vår tillgänglighetsredogörelse har brister eller om du tycker att vi inte har hanterat din begäran om tillgängliggörande korrekt.\n\nDu kan anmäla direkt till Digg via tjänsten för anmälan om bristande tillgänglighet: https://www.digg.se/tdosanmalan`;
+    return `${enforcementBody} har ansvaret för tillsyn över ${nationalLaw}. Du kan anmäla till ${enforcementBody} om du tycker att vår digitala service har brister i tillgänglighet.\n\nDu kan också anmäla till ${enforcementBody} om du tycker att vår bedömning av vad som är oskäligt betungande ska granskas, om du tycker att vår tillgänglighetsredogörelse har brister eller om du tycker att vi inte har hanterat din begäran om tillgängliggörande korrekt.\n\nDu kan anmäla direkt till Digitaliseringsmyndigheten via myndighetens sida för anmälan om bristande tillgänglighet: https://digitaliseringsmyndigheten.se/omraden/digital-tillganglighet-och-inkludering/stod-for-att-bli-mer-digital/anmalan-om-bristande-tillganglighet-pa-offentlig-webbplats`;
+}
+
+/**
+ * Intern #156: föreskriften (MDFFS 2019:2 6 §) kräver en länk till myndighetens
+ * förfarande för anmälningar. Adressen skrevs förut ut som ren text i HTML och
+ * PDF. Här blir den en riktig länk, med adressen själv som länktext så att den
+ * går att läsa i en utskrift. Textens färg och understrykning, eftersom styles.link
+ * har för låg kontrast mot vit bakgrund. Används bara för svensk offentlig tillsynstext.
+ */
+function renderWithLinks(text: string): React.ReactNode {
+    return text.split(/(https:\/\/\S+)/).map((part, i) =>
+        part.startsWith('https://')
+            ? <a key={i} href={part} style={{ color: 'inherit', textDecoration: 'underline', overflowWrap: 'anywhere' }}>{part}</a>
+            : part
+    );
 }
 
 /**
@@ -713,10 +729,11 @@ export const AccessibilityStatement: React.FC<AccessibilityStatementProps> = ({
             // Intern #83 och #94 fråga 2: där tillsynen är delad efter
             // tjänstetyp bär lagposten avsnittets text. Samma som i motorn.
             // Juno H3/H4/B2: svensk offentlig sektor får DOS-lagens text med
-            // Digg-länken, se resolveSwedishEnforcementContent() ovan.
+            // anmälningslänken, se resolveSwedishEnforcementContent() ovan.
             const delad = section.id === 'enforcement' ? getEnforcementStatementText(country, sector, effectiveLang) : null;
+            const svenskOffentligTillsyn = section.id === 'enforcement' && country === 'SE' && effectiveLang === 'sv' && sector === 'public';
             const content = delad
-                ?? ((section.id === 'enforcement' && country === 'SE' && effectiveLang === 'sv' && sector === 'public')
+                ?? (svenskOffentligTillsyn
                     ? resolveSwedishEnforcementContent(enforcementBody, replacements['{<national_law>}'])
                     : renderTemplate(section.content, section.id === 'testing' ? 'method' : 'compliance'));
             // Intern #23 (motorn) och #146 (här): finns ingen tillsynsmyndighet
@@ -796,7 +813,11 @@ export const AccessibilityStatement: React.FC<AccessibilityStatementProps> = ({
                     return <div key={`${i}-${bi}`} style={styles.card}>{blockTrimmed}</div>;
                 }
 
-                return <p key={`${i}-${bi}`} style={styles.paragraph}>{blockTrimmed}</p>;
+                return (
+                    <p key={`${i}-${bi}`} style={styles.paragraph}>
+                        {svenskOffentligTillsyn ? renderWithLinks(blockTrimmed) : blockTrimmed}
+                    </p>
+                );
             });
 
             return (

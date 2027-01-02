@@ -71,7 +71,7 @@ graph TD
 ```mermaid
 graph LR
     EU[EU Commission] -->|Directives| Nation[Member State]
-    Nation -->|National Law e.g. DOS-lagen| Authority[Enforcement Body e.g. Digg]
+    Nation -->|National Law e.g. DOS-lagen| Authority[Enforcement Body e.g. Digitaliseringsmyndigheten]
     Authority -->|Monitoring & Fines| Org[Organization]
     Org -->|Accessibility Statement| User[End User]
     User -->| Complaint| Authority

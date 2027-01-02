@@ -1,6 +1,16 @@
 {
     "authorities": [
         {
+            "id": "se-digitaliseringsmyndigheten",
+            "name": "Digitaliseringsmyndigheten",
+            "country": "SE",
+            "scope": "both",
+            "framework": "EAA",
+            "website": "https://digitaliseringsmyndigheten.se",
+            "nationalLaw": "Lag (2023:254) om vissa produkters och tjänsters tillgänglighet och lag (2018:1937) om tillgänglighet till digital offentlig service",
+            "comment": "Från 2027-01-01 marknadskontrollmyndighet för produkter och en av fem tillsynsmyndigheter för tjänster enligt lagen (2023:254). Har själv tillsyn över elektroniska kommunikationstjänster, banktjänster och e-handelstjänster och samordnar tillsynen när ett enskilt tillsynsärende kan beröra flera tillsynsmyndigheters ansvarsområden (förordningen (2023:676) 25 och 28 §§, i lydelse enligt SFS 2026:2090). Från 2027-01-01 utövar myndigheten också tillsynen enligt 16 och 17 §§ lagen (2018:1937) om tillgänglighet till digital offentlig service (förordningen (2018:1938) 6 §, i lydelse enligt SFS 2026:2079)."
+        },
+        {
             "id": "se-digg",
             "name": "Myndigheten för digital förvaltning (Digg)",
             "country": "SE",
@@ -10,7 +20,8 @@
             "monitoringPortal": "https://digg.se/tillganglighetstillsyn",
             "statementTool": "https://webbriktlinjer.se/tillganglighetsredogorelse/",
             "guidesUrl": "https://digg.se/webbriktlinjer",
-            "nationalLaw": "DOS-lagen (Lag 2018:1937)"
+            "nationalLaw": "DOS-lagen (Lag 2018:1937)",
+            "comment": "Från 2019-01-01 till och med 2026-12-31 tillsynsmyndighet enligt lagen (2018:1937). Från 2027-01-01 utövar Digitaliseringsmyndigheten tillsynen (förordningen (2018:1938) 6 §, i lydelse enligt SFS 2026:2079), se se-digitaliseringsmyndigheten."
         },
         {
             "id": "se-pts",
@@ -20,7 +31,7 @@
             "framework": "EAA",
             "website": "https://pts.se",
             "nationalLaw": "Lag (2023:254) om vissa produkters och tjänsters tillgänglighet",
-            "comment": "En av flera tillsynsmyndigheter för lagen (2023:254) från 2025-06-28. PTS är själv tillsynsmyndighet för elektronisk kommunikation, banktjänster och e-handelstjänster, med samordningsansvar för övriga sektorsmyndigheter."
+            "comment": "Från 2025-06-28 till och med 2026-12-31 marknadskontrollmyndighet för produkter och en av fem tillsynsmyndigheter för tjänster enligt lagen (2023:254). Från 2027-01-01 utövar Digitaliseringsmyndigheten samma marknadskontroll och tillsyn (förordningen (2023:676) 25 och 28 §§, i lydelse enligt SFS 2026:2090), se se-digitaliseringsmyndigheten."
         },
         {
             "id": "no-uutilsynet",

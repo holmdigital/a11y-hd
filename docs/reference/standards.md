@@ -91,11 +91,11 @@ import { getEnforcementBody } from '@holmdigital/standards';
 
 // Public sector in Sweden → WAD enforcement
 const publicBody = getEnforcementBody('SE', 'public');
-// Output: "Agency for Digital Government (Digg)"
+// Output: "Digitaliseringsmyndigheten"
 
 // Private sector in Sweden → EAA enforcement
 const privateBody = getEnforcementBody('SE', 'private');
-// Output: "Swedish Post and Telecom Authority (PTS)"
+// Output: "Digitaliseringsmyndigheten"
 
 // Works for all 16 supported countries
 const deBody = getEnforcementBody('DE', 'public');
@@ -110,17 +110,17 @@ import { ENFORCEMENT_BODIES, ENFORCEMENT_BODIES_DETAILED } from '@holmdigital/st
 
 // Simple map — WAD (public sector) body per jurisdiction (17 keys incl. EU)
 console.log(ENFORCEMENT_BODIES.SE);
-// Output: "Agency for Digital Government (Digg)"
+// Output: "Digitaliseringsmyndigheten"
 
 console.log(ENFORCEMENT_BODIES.AU);
 // Output: "Australian Human Rights Commission (AHRC)"
 
 // Detailed map — sector-specific bodies (WAD vs EAA)
 console.log(ENFORCEMENT_BODIES_DETAILED.SE.wad);
-// Output: "Agency for Digital Government (Digg)"
+// Output: "Digitaliseringsmyndigheten"
 
 console.log(ENFORCEMENT_BODIES_DETAILED.SE.eaa);
-// Output: "Swedish Post and Telecom Authority (PTS)"
+// Output: "Digitaliseringsmyndigheten"
 
 console.log(ENFORCEMENT_BODIES_DETAILED.IT.eaa);
 // Output: "Communications Regulatory Authority (AGCOM)"

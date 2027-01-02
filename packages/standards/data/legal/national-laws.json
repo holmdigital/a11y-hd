@@ -9,10 +9,10 @@
                 "scope": "public",
                 "lawUrl": "https://www.riksdagen.se/sv/dokument-lagar/dokument/svensk-forfattningssamling/lag-20181937-om-tillganglighet-till-digital_sfs-2018-1937",
                 "enforcement": {
-                    "authority": "se-digg",
-                    "authorityName": "Digg (Myndigheten för digital förvaltning)",
+                    "authority": "se-digitaliseringsmyndigheten",
+                    "authorityName": "Digitaliseringsmyndigheten",
                     "responsibility": "Granskar webbplatser, appar och tillgänglighetsredogörelser för offentliga aktörer.",
-                    "website": "https://www.digg.se"
+                    "website": "https://digitaliseringsmyndigheten.se"
                 },
                 "inForce": true,
                 "effectiveDate": "2019-01-01",
@@ -70,12 +70,12 @@
                 "scope": "private",
                 "lawUrl": "https://www.riksdagen.se/sv/dokument-lagar/dokument/svensk-forfattningssamling/lag-2023254-om-vissa-produkters-och-tjansters_sfs-2023-254",
                 "enforcement": {
-                    "authority": "se-pts",
-                    "authorityName": "PTS (Post- och telestyrelsen)",
-                    "responsibility": "Marknadskontrollmyndighet för produkter (28 § och 25 § förordning (2023:676)) samt tillsynsmyndighet för elektronisk kommunikation, banktjänster och e-handelstjänster (4 § första stycket 1, 5 och 7), med samordningsansvar för övriga sektorsmyndigheter.",
-                    "website": "https://pts.se",
+                    "authority": "se-digitaliseringsmyndigheten",
+                    "authorityName": "Digitaliseringsmyndigheten",
+                    "responsibility": "Marknadskontrollmyndighet för produkter (förordningen (2023:676) 25 §) och tillsynsmyndighet för elektroniska kommunikationstjänster, banktjänster och e-handelstjänster (förordningen (2023:676) 28 § första stycket och lagen (2023:254) 4 § första stycket 1, 5 och 7). Samordnar tillsynen när ett enskilt tillsynsärende kan beröra flera tillsynsmyndigheters ansvarsområden (förordningen (2023:676) 28 § andra stycket).",
+                    "website": "https://digitaliseringsmyndigheten.se",
                     "statementText": {
-                        "sv": "Tillsynen över lagen (2023:254) om vissa produkters och tjänsters tillgänglighet är uppdelad mellan flera myndigheter beroende på vilken tjänst som erbjuds: Post- och telestyrelsen ansvarar för elektronisk kommunikation, banktjänster och e-handelstjänster, Mediemyndigheten för audiovisuella medietjänster, Myndigheten för tillgängliga medier för e-böcker, och Konsumentverket respektive Transportstyrelsen för olika delar av persontransporttjänster."
+                        "sv": "Tillsynen över lagen (2023:254) om vissa produkters och tjänsters tillgänglighet är uppdelad mellan flera myndigheter beroende på vilken tjänst som erbjuds: Digitaliseringsmyndigheten ansvarar för elektroniska kommunikationstjänster, banktjänster och e-handelstjänster, Mediemyndigheten för tjänster som ger åtkomst till audiovisuella medietjänster, Myndigheten för tillgängliga medier för tillhandahållande av e-böcker, och Konsumentverket respektive Transportstyrelsen för olika delar av passagerartransporttjänster."
                     }
                 },
                 "sectorAuthorities": [
