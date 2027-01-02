@@ -9,10 +9,10 @@
                 "scope": "public",
                 "lawUrl": "https://www.riksdagen.se/sv/dokument-lagar/dokument/svensk-forfattningssamling/lag-20181937-om-tillganglighet-till-digital_sfs-2018-1937",
                 "enforcement": {
-                    "authority": "se-digg",
-                    "authorityName": "Digg (Myndigheten för digital förvaltning)",
+                    "authority": "se-digitaliseringsmyndigheten",
+                    "authorityName": "Digitaliseringsmyndigheten",
                     "responsibility": "Granskar webbplatser, appar och tillgänglighetsredogörelser för offentliga aktörer.",
-                    "website": "https://www.digg.se"
+                    "website": "https://digitaliseringsmyndigheten.se"
                 },
                 "inForce": true,
                 "effectiveDate": "2019-01-01",
@@ -48,9 +48,9 @@
                 "note": "Entry into force (Intern #63/#83, Juno 2026-09-14): transitional provision 1 reads 'Denna lag träder i kraft den 1 januari 2019.' The earlier value 2019-09-23 was the Web Accessibility Directive's deadline for new websites and does not appear in the Act. Transitional provision 2 is carried in exemptions.statutory, not in this date. Sanctions (Intern #83, Karin's decision 2026-09-24; Juno 2026-09-14, re-verified 2026-09-24): type: 'Vitesföreläggande'. 19 § gives a remark (påpekande), then an injunction (föreläggande), and reads 'Ett nytt föreläggande om samma sak får förenas med vite.' The Act states no amount anywhere; the fine is set by the authority in each case under lagen (1985:206) om viten, and it is a forward-looking coercive measure, not a penalty for past conduct. The earlier range of 100,000 to 1,000,000 SEK is not in the Act, so the sanctions field is removed rather than filled with zeros. The type moves back into a field when the sanctions schema in Intern #70 lands.",
                 "attestation": {
                     "attestedBy": "Juno",
-                    "session": "2026-09-12",
+                    "session": "2027-01-02",
                     "sources": [
-                        "riksdagen.se, Svensk författningssamling, Lag (2018:1937) om tillgänglighet till digital offentlig service, fulltextsidan öppnad och rubriken läst i sin helhet (URL i datan svarar 301 och leder till https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-20181937-om-tillganglighet-till-digital_sfs-2018-1937/). Kortnamnet kontrollerat mot digg.se, sidan 'Lagen om tillgänglighet till digital offentlig service (DOS-lagen)', Digg är tillsynsmyndighet enligt lagen. Tillsynen granskad 2026-09-12 mot lagen (2018:1937) 16 till 20 §§ och förordningen (2018:1938) 6 §, båda lästa i sin helhet på riksdagen.se. digg.se öppnad enbart för länkkontroll, inte som rättskälla. effectiveDate granskad 2026-09-14 mot lagens egen ikrafttradande- eller tillamplighetsbestammelse, oppnad i sessionen. Sanktionerna granskade 2026-09-14 mot lagen (2018:1937) 19 §."
+                        "riksdagen.se, Svensk författningssamling, läst 2027-01-02. Lag (2018:1937) om tillgänglighet till digital offentlig service, ändrad t.o.m. SFS 2026:1625: rubriken, 16 till 21 §§ och övergångsbestämmelserna lästa i sin helhet. Förordning (2018:1938) om tillgänglighet till digital offentlig service, ändrad t.o.m. SFS 2026:2079: 6 § läst i sin helhet i lydelsen från 2027-01-01. Kortnamnet DOS-lagen kontrollerat mot digitaliseringsmyndigheten.se, som inte används som rättskälla."
                     ],
                     "attested": [
                         "lagnamn",
@@ -70,12 +70,12 @@
                 "scope": "private",
                 "lawUrl": "https://www.riksdagen.se/sv/dokument-lagar/dokument/svensk-forfattningssamling/lag-2023254-om-vissa-produkters-och-tjansters_sfs-2023-254",
                 "enforcement": {
-                    "authority": "se-pts",
-                    "authorityName": "PTS (Post- och telestyrelsen)",
-                    "responsibility": "Marknadskontrollmyndighet för produkter (28 § och 25 § förordning (2023:676)) samt tillsynsmyndighet för elektronisk kommunikation, banktjänster och e-handelstjänster (4 § första stycket 1, 5 och 7), med samordningsansvar för övriga sektorsmyndigheter.",
-                    "website": "https://pts.se",
+                    "authority": "se-digitaliseringsmyndigheten",
+                    "authorityName": "Digitaliseringsmyndigheten",
+                    "responsibility": "Marknadskontrollmyndighet för produkter (förordningen (2023:676) 25 §) och tillsynsmyndighet för elektroniska kommunikationstjänster, banktjänster och e-handelstjänster (förordningen (2023:676) 28 § första stycket och lagen (2023:254) 4 § första stycket 1, 5 och 7). Samordnar tillsynen när ett enskilt tillsynsärende kan beröra flera tillsynsmyndigheters ansvarsområden (förordningen (2023:676) 28 § andra stycket).",
+                    "website": "https://digitaliseringsmyndigheten.se",
                     "statementText": {
-                        "sv": "Tillsynen över lagen (2023:254) om vissa produkters och tjänsters tillgänglighet är uppdelad mellan flera myndigheter beroende på vilken tjänst som erbjuds: Post- och telestyrelsen ansvarar för elektronisk kommunikation, banktjänster och e-handelstjänster, Mediemyndigheten för audiovisuella medietjänster, Myndigheten för tillgängliga medier för e-böcker, och Konsumentverket respektive Transportstyrelsen för olika delar av persontransporttjänster."
+                        "sv": "Tillsynen över lagen (2023:254) om vissa produkters och tjänsters tillgänglighet är uppdelad mellan flera myndigheter beroende på vilken tjänst som erbjuds: Digitaliseringsmyndigheten ansvarar för elektroniska kommunikationstjänster, banktjänster och e-handelstjänster, Mediemyndigheten för tjänster som ger åtkomst till audiovisuella medietjänster, Myndigheten för tillgängliga medier för tillhandahållande av e-böcker, och Konsumentverket respektive Transportstyrelsen för olika delar av passagerartransporttjänster."
                     }
                 },
                 "sectorAuthorities": [

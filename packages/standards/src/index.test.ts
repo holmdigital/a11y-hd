@@ -157,6 +157,31 @@ describe('EU Legal Framework', () => {
         expect(pts?.comment).not.toMatch(/^Ansvarar för tillsyn av EAA i Sverige/);
     });
 
+    it('Intern #156: Sveriges båda lagar pekar på Digitaliseringsmyndigheten från 2027-01-01', () => {
+        const ny = getNordicAuthority('se-digitaliseringsmyndigheten');
+        expect(ny).toEqual({
+            id: 'se-digitaliseringsmyndigheten',
+            name: 'Digitaliseringsmyndigheten',
+            country: 'SE',
+            scope: 'both',
+            framework: 'EAA',
+            website: 'https://digitaliseringsmyndigheten.se',
+            nationalLaw: 'Lag (2023:254) om vissa produkters och tjänsters tillgänglighet och lag (2018:1937) om tillgänglighet till digital offentlig service',
+            comment: 'Från 2027-01-01 marknadskontrollmyndighet för produkter och en av fem tillsynsmyndigheter för tjänster enligt lagen (2023:254). Har själv tillsyn över elektroniska kommunikationstjänster, banktjänster och e-handelstjänster och samordnar tillsynen när ett enskilt tillsynsärende kan beröra flera tillsynsmyndigheters ansvarsområden (förordningen (2023:676) 25 och 28 §§, i lydelse enligt SFS 2026:2090). Från 2027-01-01 utövar myndigheten också tillsynen enligt 16 och 17 §§ lagen (2018:1937) om tillgänglighet till digital offentlig service (förordningen (2018:1938) 6 §, i lydelse enligt SFS 2026:2079).',
+        });
+        for (const id of ['dos-lagen', 'lptt']) {
+            const post = getNationalLaws('SE').find(l => l.id === id);
+            expect(post?.enforcement?.authority).toBe('se-digitaliseringsmyndigheten');
+            expect(post?.enforcement?.authorityName).toBe('Digitaliseringsmyndigheten');
+            expect(post?.enforcement?.website).toBe('https://digitaliseringsmyndigheten.se');
+        }
+    });
+
+    it('Intern #156: Digg och PTS finns kvar som historik, med slutdatum', () => {
+        expect(getNordicAuthority('se-pts')?.comment).toBe('Från 2025-06-28 till och med 2026-12-31 marknadskontrollmyndighet för produkter och en av fem tillsynsmyndigheter för tjänster enligt lagen (2023:254). Från 2027-01-01 utövar Digitaliseringsmyndigheten samma marknadskontroll och tillsyn (förordningen (2023:676) 25 och 28 §§, i lydelse enligt SFS 2026:2090), se se-digitaliseringsmyndigheten.');
+        expect(getNordicAuthority('se-digg')?.comment).toBe('Från 2019-01-01 till och med 2026-12-31 tillsynsmyndighet enligt lagen (2018:1937). Från 2027-01-01 utövar Digitaliseringsmyndigheten tillsynen (förordningen (2018:1938) 6 §, i lydelse enligt SFS 2026:2079), se se-digitaliseringsmyndigheten.');
+    });
+
     it('should get statement tools', () => {
         const tools = getStatementTools();
         expect(tools.length).toBeGreaterThan(0);
@@ -773,7 +798,7 @@ describe('Intern #82 — lagnamnsgrinden', () => {
  * vilken tjänst kunden driver. Texten är Karins, ordagrant.
  */
 describe('Intern #83 — delad tillsyn i utlåtandet', () => {
-    const KARIN = 'Tillsynen över lagen (2023:254) om vissa produkters och tjänsters tillgänglighet är uppdelad mellan flera myndigheter beroende på vilken tjänst som erbjuds: Post- och telestyrelsen ansvarar för elektronisk kommunikation, banktjänster och e-handelstjänster, Mediemyndigheten för audiovisuella medietjänster, Myndigheten för tillgängliga medier för e-böcker, och Konsumentverket respektive Transportstyrelsen för olika delar av persontransporttjänster.';
+    const KARIN = 'Tillsynen över lagen (2023:254) om vissa produkters och tjänsters tillgänglighet är uppdelad mellan flera myndigheter beroende på vilken tjänst som erbjuds: Digitaliseringsmyndigheten ansvarar för elektroniska kommunikationstjänster, banktjänster och e-handelstjänster, Mediemyndigheten för tjänster som ger åtkomst till audiovisuella medietjänster, Myndigheten för tillgängliga medier för tillhandahållande av e-böcker, och Konsumentverket respektive Transportstyrelsen för olika delar av passagerartransporttjänster.';
 
     it('svensk privat sektor får Karins text ordagrant', () => {
         expect(getEnforcementStatementText('SE', 'private', 'sv')).toBe(KARIN);
@@ -888,14 +913,15 @@ describe('Intern #83/#63/#70/#88 — datasvepet 2026-09-24', () => {
 
     it('lptt följer den färdiga formen i #83 ordagrant', () => {
         // Karin 2026-09-24 15:33: formen är tagen ordagrant ur registrets
-        // belagda not och ska inte tolkas. PTS egna tjänsteområden står i
-        // enforcement, inte som en egen rad i sectorAuthorities.
+        // belagda not och ska inte tolkas. Myndighetens egna tjänsteområden står i
+        // enforcement, inte som en egen rad i sectorAuthorities. Från 2027-01-01
+        // är det Digitaliseringsmyndigheten, med Junos låsta lydelse (Intern #156).
         const lptt = lag('lptt');
         expect(lptt.enforcement).toEqual({
-            authority: 'se-pts',
-            authorityName: 'PTS (Post- och telestyrelsen)',
-            responsibility: 'Marknadskontrollmyndighet för produkter (28 § och 25 § förordning (2023:676)) samt tillsynsmyndighet för elektronisk kommunikation, banktjänster och e-handelstjänster (4 § första stycket 1, 5 och 7), med samordningsansvar för övriga sektorsmyndigheter.',
-            website: 'https://pts.se',
+            authority: 'se-digitaliseringsmyndigheten',
+            authorityName: 'Digitaliseringsmyndigheten',
+            responsibility: 'Marknadskontrollmyndighet för produkter (förordningen (2023:676) 25 §) och tillsynsmyndighet för elektroniska kommunikationstjänster, banktjänster och e-handelstjänster (förordningen (2023:676) 28 § första stycket och lagen (2023:254) 4 § första stycket 1, 5 och 7). Samordnar tillsynen när ett enskilt tillsynsärende kan beröra flera tillsynsmyndigheters ansvarsområden (förordningen (2023:676) 28 § andra stycket).',
+            website: 'https://digitaliseringsmyndigheten.se',
             // Utlåtandets text (Karins beslut i #94 fråga 2) prövas för sig.
             statementText: expect.any(Object),
         });
@@ -1243,8 +1269,9 @@ describe('Intern #63 — ENFORCEMENT_BODIES_DETAILED är härledd', () => {
     it('myndighetsnamnet är landets eget, inte en engelsk översättning', () => {
         // Fynd 3 i #65: ett svenskt dokument sa "Swedish Post and Telecom
         // Authority (PTS)" medan lagposten bar "PTS (Post- och telestyrelsen)".
-        expect(ENFORCEMENT_BODIES_DETAILED.SE.wad).toBe('Digg (Myndigheten för digital förvaltning)');
-        expect(ENFORCEMENT_BODIES_DETAILED.SE.eaa).toBe('PTS (Post- och telestyrelsen)');
+        // Sedan 2027-01-01 är det samma myndighet i båda sektorerna (Intern #156).
+        expect(ENFORCEMENT_BODIES_DETAILED.SE.wad).toBe('Digitaliseringsmyndigheten');
+        expect(ENFORCEMENT_BODIES_DETAILED.SE.eaa).toBe('Digitaliseringsmyndigheten');
     });
 
     it('AU och US ger samma lag som motorns lagval', () => {

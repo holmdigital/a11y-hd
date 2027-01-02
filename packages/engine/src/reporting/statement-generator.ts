@@ -161,16 +161,19 @@ const REVIEWER_PLACEHOLDERS = [
  *    tillgängliggörande" are DOS-lagen concepts (10-12 §§). They get zero
  *    hits in lagen (2023:254) or förordningen (2023:676), so rendering them
  *    for a private customer claims DOS-lagen rights that law does not give.
- * 2. It names PTS as though it were the sole supervisor. PTS is the market
+ * 2. It names one authority as though it were the sole supervisor.
+ *    Digitaliseringsmyndigheten (PTS until 2026-12-31) is the market
  *    surveillance authority and coordinator; actual tillsyn is split by
  *    service type across five authorities (förordning (2023:676) 28-31 §§),
- *    and PTS is itself also the sector authority for three of them — a
- *    four-row list that omits PTS's own row makes it look like PTS has no
- *    service-level responsibility at all (Juno B3, Intern #128, 2026-10-20).
+ *    and it is itself also the sector authority for three service types, so
+ *    its own row must be in the list (Juno B3, Intern #128, 2026-10-20).
  *
  * Public-sector DOS-lagen wording is correct and kept as-is, with the link to
- * Digg's own anmälan procedure added (MDFFS 2019:2 6 § requires "en länk till
- * det förfarande för anmälningar som myndigheten tillhandahåller").
+ * the authority's own anmälan procedure added (MDFFS 2019:2 6 § requires "en
+ * länk till det förfarande för anmälningar som myndigheten tillhandahåller").
+ * From 2027-01-01 that authority is Digitaliseringsmyndigheten, not Digg. The
+ * last paragraph, without a full stop after the URL, is locked by Juno
+ * (Intern #156, 2027-01-02).
  *
  * Private-sector wording (Karin's own, Intern#94 fråga 2 alternativ (a),
  * Intern#83) is not here: it lives on the law record,
@@ -185,7 +188,7 @@ function resolveSwedishEnforcementContent(
     enforcementBody: string,
     nationalLaw: string
 ): string {
-    return `${enforcementBody} har ansvaret för tillsyn över ${nationalLaw}. Du kan anmäla till ${enforcementBody} om du tycker att vår digitala service har brister i tillgänglighet.\n\nDu kan också anmäla till ${enforcementBody} om du tycker att vår bedömning av vad som är oskäligt betungande ska granskas, om du tycker att vår tillgänglighetsredogörelse har brister eller om du tycker att vi inte har hanterat din begäran om tillgängliggörande korrekt.\n\nDu kan anmäla direkt till Digg via tjänsten för anmälan om bristande tillgänglighet: https://www.digg.se/tdosanmalan`;
+    return `${enforcementBody} har ansvaret för tillsyn över ${nationalLaw}. Du kan anmäla till ${enforcementBody} om du tycker att vår digitala service har brister i tillgänglighet.\n\nDu kan också anmäla till ${enforcementBody} om du tycker att vår bedömning av vad som är oskäligt betungande ska granskas, om du tycker att vår tillgänglighetsredogörelse har brister eller om du tycker att vi inte har hanterat din begäran om tillgängliggörande korrekt.\n\nDu kan anmäla direkt till Digitaliseringsmyndigheten via myndighetens sida för anmälan om bristande tillgänglighet: https://digitaliseringsmyndigheten.se/omraden/digital-tillganglighet-och-inkludering/stod-for-att-bli-mer-digital/anmalan-om-bristande-tillganglighet-pa-offentlig-webbplats`;
 }
 
 export async function generateStatementContent(
@@ -544,7 +547,7 @@ export async function generateStatementContent(
                 // tjänstetyp bär lagposten avsnittets text. Mallen kan bara
                 // namnge en myndighet, och det vore fel för en del kunder.
                 // Juno H3/H4: svensk offentlig sektor får DOS-lagens text med
-                // Digg-länken, se resolveSwedishEnforcementContent() ovan.
+                // anmälningslänken, se resolveSwedishEnforcementContent() ovan.
                 const delad = s.id === 'enforcement' ? getEnforcementStatementText(country, sector, lang) : null;
                 const body = (delad
                     ?? (s.id === 'enforcement' && country === 'SE' && lang === 'sv' && sector === 'public'

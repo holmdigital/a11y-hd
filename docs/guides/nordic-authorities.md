@@ -4,18 +4,13 @@ Quick reference for accessibility enforcement authorities across supported count
 
 ## Sweden 🇸🇪
 
-### Digg - Public Sector (WAD)
-**Full name:** Myndigheten för digital förvaltning  
-**Responsibility:** Enforces DOS-lagen for public sector  
-**Website:** https://www.digg.se  
-**Monitoring:** https://www.digg.se/tillganglighet
+### Digitaliseringsmyndigheten - Public Sector (WAD) and Private Sector (EAA)
+**Responsibility, public sector:** Enforces DOS-lagen  
+**Responsibility, private sector:** Market surveillance for products, plus sector authority for electronic communications, banking and e-commerce services; coordinates when a case may concern several supervisory authorities  
+**Website:** https://digitaliseringsmyndigheten.se  
+**Since:** 2027-01-01. Until 2026-12-31 the authorities were Digg (public sector) and PTS (private sector). Their registry entries, `se-digg` and `se-pts`, are kept as history.
 
-### PTS - Private Sector (EAA)
-**Full name:** Post- och telestyrelsen  
-**Responsibility:** Market surveillance for products, plus sector authority for electronic communications, banking and e-commerce services; coordinates with the other sector authorities below  
-**Website:** https://pts.se
-
-**Other sector authorities** (tillsyn is split by service type — PTS is one of five authorities, not the sole or parent authority):
+**Other sector authorities** (tillsyn is split by service type: Digitaliseringsmyndigheten is one of five authorities, not the sole or parent authority):
 | Authority | Sector |
 |-----------|--------|
 | Konsumentverket | Passenger transport services: websites, mobile apps, electronic ticketing |
@@ -124,13 +119,13 @@ import {
 } from '@holmdigital/standards';
 
 // Get enforcement body by sector
-getEnforcementBody('SE', 'public');   // → "Agency for Digital Government (Digg)"
-getEnforcementBody('SE', 'private');  // → "Swedish Post and Telecom Authority (PTS)"
+getEnforcementBody('SE', 'public');   // → "Digitaliseringsmyndigheten"
+getEnforcementBody('SE', 'private');  // → "Digitaliseringsmyndigheten"
 getEnforcementBody('IT', 'public');   // → "Agency for Digital Italy (AgID)"
 
-// Get all Swedish authorities (Digg & PTS)
+// Get all Swedish authorities (the current one, plus Digg and PTS as history)
 const swedish = getNordicAuthoritiesByCountry('SE');
 
 // Get specific authority data
-const digg = getNordicAuthority('se-digg');
+const current = getNordicAuthority('se-digitaliseringsmyndigheten');
 ```

@@ -27,7 +27,7 @@ async function verify() {
             console.log(`## Language: ${lang.toUpperCase()}`);
             const lines = md.split('\n');
             console.log(`Title: ${lines[0]}`);
-            const enforcementLine = lines.find(l => l.includes('Digitaliseringsstyrelsen') || l.includes('Digg') || l.includes('uutilsynet') || l.includes('AVI') || l.includes('BZK') || l.includes('BFIT-Bund') || l.includes('DINUM') || l.includes('Ministerio'));
+            const enforcementLine = lines.find(l => l.includes('Digitaliseringsstyrelsen') || l.includes('Digitaliseringsmyndigheten') || l.includes('uutilsynet') || l.includes('AVI') || l.includes('BZK') || l.includes('BFIT-Bund') || l.includes('DINUM') || l.includes('Ministerio'));
             console.log(`Enforcement: ${enforcementLine?.trim() || 'Not found'}`);
             console.log('---');
         } catch (e: any) {

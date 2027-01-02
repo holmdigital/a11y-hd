@@ -854,7 +854,7 @@ describe('Intern #128 (Juno B2) — svensk tillsynstext i HTML/PDF-vägen', () =
     // men den här komponenten (som renderar CLI:ts HTML- och PDF-utlåtanden)
     // hade aldrig fått motsvarande fix. Se resolveSwedishEnforcementContent()
     // i AccessibilityStatement.tsx.
-    const KARINS_TEXT = 'Tillsynen över lagen (2023:254) om vissa produkters och tjänsters tillgänglighet är uppdelad mellan flera myndigheter beroende på vilken tjänst som erbjuds: Post- och telestyrelsen ansvarar för elektronisk kommunikation, banktjänster och e-handelstjänster, Mediemyndigheten för audiovisuella medietjänster, Myndigheten för tillgängliga medier för e-böcker, och Konsumentverket respektive Transportstyrelsen för olika delar av persontransporttjänster.';
+    const KARINS_TEXT = 'Tillsynen över lagen (2023:254) om vissa produkters och tjänsters tillgänglighet är uppdelad mellan flera myndigheter beroende på vilken tjänst som erbjuds: Digitaliseringsmyndigheten ansvarar för elektroniska kommunikationstjänster, banktjänster och e-handelstjänster, Mediemyndigheten för tjänster som ger åtkomst till audiovisuella medietjänster, Myndigheten för tillgängliga medier för tillhandahållande av e-böcker, och Konsumentverket respektive Transportstyrelsen för olika delar av passagerartransporttjänster.';
 
     it('SE privat: avsnittet är exakt Karins text, ordagrant', () => {
         const { container } = render(
@@ -863,7 +863,7 @@ describe('Intern #128 (Juno B2) — svensk tillsynstext i HTML/PDF-vägen', () =
         expect(container.textContent).toContain(KARINS_TEXT);
     });
 
-    it('SE privat: inga DOS-lagen-begrepp och ingen "PTS ensam"-framing kvar', () => {
+    it('SE privat: inga DOS-lagen-begrepp och ingen ensam myndighet utpekad', () => {
         const { container } = render(
             <AccessibilityStatement {...defaultProps} locale="sv" country="SE" sector="private" />
         );
@@ -873,14 +873,27 @@ describe('Intern #128 (Juno B2) — svensk tillsynstext i HTML/PDF-vägen', () =
         expect(text).not.toContain('begäran om tillgängliggörande');
     });
 
-    it('SE offentlig: DOS-lagens text står kvar, med Digg-länken (H4)', () => {
+    it('SE offentlig: DOS-lagens text med Junos låsta anmälningsstycke (H4, Intern #156)', () => {
         const { container } = render(
             <AccessibilityStatement {...defaultProps} locale="sv" country="SE" sector="public" />
         );
         const text = container.textContent ?? '';
         expect(text).toContain('oskäligt betungande');
-        expect(text).toContain('https://www.digg.se/tdosanmalan');
+        expect(text).toContain('Du kan anmäla direkt till Digitaliseringsmyndigheten via myndighetens sida för anmälan om bristande tillgänglighet: https://digitaliseringsmyndigheten.se/omraden/digital-tillganglighet-och-inkludering/stod-for-att-bli-mer-digital/anmalan-om-bristande-tillganglighet-pa-offentlig-webbplats');
+        expect(text).not.toMatch(/\bDigg\b|digg\.se/);
         expect(text).not.toContain(KARINS_TEXT);
+    });
+
+    it('SE offentlig: anmälningsadressen är en riktig länk (MDFFS 2019:2 6 §, Intern #156)', () => {
+        const { container } = render(
+            <AccessibilityStatement {...defaultProps} locale="sv" country="SE" sector="public" />
+        );
+        const adress = 'https://digitaliseringsmyndigheten.se/omraden/digital-tillganglighet-och-inkludering/stod-for-att-bli-mer-digital/anmalan-om-bristande-tillganglighet-pa-offentlig-webbplats';
+        const lankar = [...container.querySelectorAll('a')].filter(a => a.getAttribute('href') === adress);
+        expect(lankar).toHaveLength(1);
+        expect(lankar[0].textContent).toBe(adress);
+        // Stycket slutar med adressen, utan punkt.
+        expect(lankar[0].closest('p')?.textContent).toBe('Du kan anmäla direkt till Digitaliseringsmyndigheten via myndighetens sida för anmälan om bristande tillgänglighet: https://digitaliseringsmyndigheten.se/omraden/digital-tillganglighet-och-inkludering/stod-for-att-bli-mer-digital/anmalan-om-bristande-tillganglighet-pa-offentlig-webbplats');
     });
 
     it('SE privat, "technical"-avsnittet: lagnamnet med snedstreck klyvs inte (Juno B2, löst av PR 207s markörskydd)', () => {
@@ -980,8 +993,8 @@ describe('Intern #83 — delad tillsyn i svensk privat sektor', () => {
             <AccessibilityStatement {...defaultProps} locale="sv" country="SE" sector="private" />
         ).container.innerHTML;
         expect(html).toContain(KARIN!);
-        // Mallens mening pekade ut PTS för alla, också för ett bussbolag.
-        expect(html).not.toContain('Du kan anmäla till PTS');
+        // Mallens mening pekar ut en myndighet för alla, också för ett bussbolag.
+        expect(html).not.toContain('Du kan anmäla till Digitaliseringsmyndigheten');
     });
 
     it('offentlig sektor och andra språk behåller mallens tillsynsavsnitt', () => {

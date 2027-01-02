@@ -280,16 +280,16 @@ describe('TLD detection — extended country coverage', () => {
     it('should fall back to EU for .eu TLD (not SE)', async () => {
         const euResult = { ...mockResult, url: 'https://example.eu' };
         const output = await generateStatementContent(euResult, 'en', 'md', { ...metadata, country: undefined });
-        // Must NOT contain DIGG (Swedish) — EU fallback should show DG CNECT
-        expect(output).not.toContain('Digg');
+        // Must NOT contain the Swedish authority: EU fallback should show DG CNECT
+        expect(output).not.toContain('Digitaliseringsmyndigheten');
         expect(output).toContain('DG CNECT');
     });
 
     it('should fall back to EU for .com TLD (not SE)', async () => {
         const comResult = { ...mockResult, url: 'https://example.com' };
         const output = await generateStatementContent(comResult, 'en', 'md', { ...metadata, country: undefined });
-        // Must NOT contain DIGG (Swedish)
-        expect(output).not.toContain('Digg');
+        // Must NOT contain the Swedish authority
+        expect(output).not.toContain('Digitaliseringsmyndigheten');
         expect(output).toContain('DG CNECT');
     });
 
@@ -297,7 +297,7 @@ describe('TLD detection — extended country coverage', () => {
         const deResult = { ...mockResult, url: 'https://example.de' };
         const output = await generateStatementContent(deResult, 'sv', 'md', { ...metadata, country: 'SE' });
         // metadata.country='SE' wins over .de TLD
-        expect(output).toContain('Digg');
+        expect(output).toContain('Digitaliseringsmyndigheten');
     });
 });
 
@@ -481,23 +481,19 @@ describe('EAA sector support', () => {
         expect(output).toContain(eaaBody);
     });
 
-    it('should name PTS among the enforcement bodies when sector is private for SE', async () => {
-        // SE private doesn't interpolate the full `enforcementBody` string
-        // (Juno B3, Intern #128 / #83 / #94 fråga 2): the section lists five
-        // authorities by service type instead of naming one sole supervisor,
-        // so it reads "Post- och telestyrelsen", not the registry's full
-        // "PTS (Post- och telestyrelsen)" form. See the dedicated coverage in
-        // "Intern #83/#94 fråga 2 (Juno B3)" below.
+    it('should name all five enforcement bodies when sector is private for SE', async () => {
+        // Intern #83 och #94 fråga 2: tillsynen över LPTT är delad, så
+        // avsnittet anger fördelningen i stället för en ensam myndighet. Från
+        // 2027-01-01 står Digitaliseringsmyndigheten där PTS stod (Intern #156).
         const output = await generateStatementContent(
             mockResult, 'sv', 'md',
             { ...metadata, country: 'SE', sector: 'private' }
         );
-        // Intern #83 och #94 fråga 2: tillsynen över LPTT är delad, så
-        // avsnittet anger fördelningen i stället för en ensam myndighet. PTS
-        // står där med sitt fulla namn, och den offentliga sektorns myndighet
-        // står aldrig där.
-        expect(output).toContain('Post- och telestyrelsen');
-        expect(output).not.toContain(getEnforcementBody('SE', 'public'));
+        for (const namn of ['Digitaliseringsmyndigheten', 'Mediemyndigheten', 'Myndigheten för tillgängliga medier', 'Konsumentverket', 'Transportstyrelsen']) {
+            expect(output).toContain(namn);
+        }
+        // Mallens mening namnger en ensam myndighet och ska inte användas här.
+        expect(output).not.toContain(`${getEnforcementBody('SE', 'private')} har ansvaret för tillsyn över`);
     });
 
     it('should use EAA national law when sector is private for DE', async () => {
@@ -961,17 +957,18 @@ describe('Intern #128 (Juno B1) — "testing"-sektionens metodval följer inte c
 describe('Intern #83/#94 fråga 2 (Juno B3) — svensk privat sektors tillsynstext', () => {
     // Karins ordagranna, godkända text (Intern#94 fråga 2 alternativ a, carried
     // in Intern#83): avsnittet ersätts helt, listar alla fem myndigheterna
-    // inklusive PTS egen rad, och innehåller inga DOS-lagen-begrepp.
-    const KARINS_TEXT = 'Tillsynen över lagen (2023:254) om vissa produkters och tjänsters tillgänglighet är uppdelad mellan flera myndigheter beroende på vilken tjänst som erbjuds: Post- och telestyrelsen ansvarar för elektronisk kommunikation, banktjänster och e-handelstjänster, Mediemyndigheten för audiovisuella medietjänster, Myndigheten för tillgängliga medier för e-böcker, och Konsumentverket respektive Transportstyrelsen för olika delar av persontransporttjänster.';
+    // inklusive marknadskontrollmyndighetens egen rad, och innehåller inga DOS-lagen-begrepp.
+    // Junos rättade lydelse från 2027-01-01, godkänd av Karin (Intern #156).
+    const KARINS_TEXT = 'Tillsynen över lagen (2023:254) om vissa produkters och tjänsters tillgänglighet är uppdelad mellan flera myndigheter beroende på vilken tjänst som erbjuds: Digitaliseringsmyndigheten ansvarar för elektroniska kommunikationstjänster, banktjänster och e-handelstjänster, Mediemyndigheten för tjänster som ger åtkomst till audiovisuella medietjänster, Myndigheten för tillgängliga medier för tillhandahållande av e-böcker, och Konsumentverket respektive Transportstyrelsen för olika delar av passagerartransporttjänster.';
 
     it('SE privat: avsnittet är exakt Karins text, ordagrant', async () => {
         const output = await generateStatementContent(mockResult, 'sv', 'md', { ...metadata, country: 'SE', sector: 'private' });
         expect(output).toContain(KARINS_TEXT);
     });
 
-    it('SE privat: PTS egen rad finns med (B3, tidigare en fyrradslista utan PTS)', async () => {
+    it('SE privat: marknadskontrollmyndighetens egen rad finns med (B3)', async () => {
         const output = await generateStatementContent(mockResult, 'sv', 'md', { ...metadata, country: 'SE', sector: 'private' });
-        expect(output).toContain('Post- och telestyrelsen ansvarar för elektronisk kommunikation, banktjänster och e-handelstjänster');
+        expect(output).toContain('Digitaliseringsmyndigheten ansvarar för elektroniska kommunikationstjänster, banktjänster och e-handelstjänster');
     });
 
     it('SE privat: inga DOS-lagen-begrepp kvar', async () => {
@@ -982,11 +979,24 @@ describe('Intern #83/#94 fråga 2 (Juno B3) — svensk privat sektors tillsynste
         expect(output).not.toContain('samordnare; tillsynen i övrigt är delad');
     });
 
-    it('SE offentlig: oförändrad, DOS-lagens text och Digg-länken står kvar', async () => {
+    it('SE offentlig: DOS-lagens text med Junos låsta anmälningsstycke (Intern #156)', async () => {
         const output = await generateStatementContent(mockResult, 'sv', 'md', { ...metadata, country: 'SE', sector: 'public' });
         expect(output).toContain('oskäligt betungande');
-        expect(output).toContain('https://www.digg.se/tdosanmalan');
+        expect(output).toContain('Du kan anmäla direkt till Digitaliseringsmyndigheten via myndighetens sida för anmälan om bristande tillgänglighet: https://digitaliseringsmyndigheten.se/omraden/digital-tillganglighet-och-inkludering/stod-for-att-bli-mer-digital/anmalan-om-bristande-tillganglighet-pa-offentlig-webbplats\n');
+        expect(output).toContain('Digitaliseringsmyndigheten har ansvaret för tillsyn över');
         expect(output).not.toContain(KARINS_TEXT);
+    });
+});
+
+describe('Intern #156 — Digg och PTS namnges inte som tillsyn från 2027-01-01', () => {
+    const fall = (['sv', 'en'] as const).flatMap(lang =>
+        (['public', 'private'] as const).flatMap(sector =>
+            (['md', 'html'] as const).map(format => ({ lang, sector, format }))));
+
+    it.each(fall)('SE $sector, $lang, $format', async ({ lang, sector, format }) => {
+        const out = await generateStatementContent(mockResult, lang, format, { ...metadata, country: 'SE', sector });
+        expect(out).toContain('Digitaliseringsmyndigheten');
+        expect(out).not.toMatch(/\bDigg\b|\bPTS\b|digg\.se|Post- och telestyrelsen/);
     });
 });
 
@@ -1003,8 +1013,8 @@ describe('Intern #83 — delad tillsyn i svensk privat sektor', () => {
         expect(text).toMatch(/^Tillsynen över lagen \(2023:254\)/);
         const out = await generateStatementContent(mockResult, 'sv', format, { ...se, sector: 'private' });
         expect(out).toContain(text!);
-        // Mallens mening pekade ut PTS för alla, också för ett bussbolag.
-        expect(out).not.toContain('Du kan anmäla till PTS');
+        // Mallens mening pekar ut en myndighet för alla, också för ett bussbolag.
+        expect(out).not.toContain('Du kan anmäla till Digitaliseringsmyndigheten');
     });
 
     it('offentlig sektor och andra språk behåller mallens tillsynsavsnitt', async () => {

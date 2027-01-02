@@ -118,7 +118,7 @@ The component automatically includes:
 
 **Output includes:**
 - 📜 DOS-lagen (Lag 2018:1937)
-- 🏛️ Digg as enforcement authority
+- 🏛️ Digitaliseringsmyndigheten as enforcement authority
 - 🔗 Link to official legislation
 - 📧 Contact form for accessibility issues
 

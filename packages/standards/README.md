@@ -17,7 +17,7 @@ This package serves as the **Single Source of Truth** for accessibility complian
 2.  **EN 301 549** (EU Standard Mapping)
 3.  **National Laws** (Specific legal references for SE, NL, DE, IT, PT, PL, AU, etc.)
 4.  **Legal Frameworks** (WAD 2016/2102, EAA 2019/882, DDA 1992 Australia, **ADA 1990 USA**, **REHAB 1973 USA / Section 504**)
-5.  **Nordic Authority Data** (Digg, PTS, UU-tilsynet, etc.)
+5.  **Nordic Authority Data** (Digitaliseringsmyndigheten, UU-tilsynet, etc.)
 
 It allows developers to query: *"Which law mandates WCAG 1.4.3 in Sweden?"* and get the exact legal paragraph (`Lag (2018:1937) 10 §`).
 
@@ -100,7 +100,7 @@ const wad = getLegalFramework('WAD');
 
 // Get Nordic authorities
 const authorities = getNordicAuthorities();
-// [{ id: "se-digg", name: "Myndigheten för digital förvaltning (Digg)", ... }]
+// [{ id: "se-digitaliseringsmyndigheten", name: "Digitaliseringsmyndigheten", ... }]
 ```
 
 ### Statement Tools

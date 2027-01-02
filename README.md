@@ -156,8 +156,8 @@ getNationalLawByFramework('EAA', 'DE');
 // { fullName: "Barrierefreiheitsstärkungsgesetz", law: "BFSG", ... }
 
 // Sector-aware enforcement lookup
-getEnforcementBody('SE', 'public');   // → "Agency for Digital Government (Digg)"
-getEnforcementBody('SE', 'private');  // → "Swedish Post and Telecom Authority (PTS)"
+getEnforcementBody('SE', 'public');   // → "Digitaliseringsmyndigheten"
+getEnforcementBody('SE', 'private');  // → "Digitaliseringsmyndigheten"
 ```
 
 > Full API (national laws, sanctions, Nordic authorities, statement tools): [packages/standards/README.md](./packages/standards/README.md).
